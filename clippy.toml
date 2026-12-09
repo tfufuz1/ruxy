@@ -1,0 +1,5 @@
+# In Tests sind unwrap/expect/dbg! ausdrücklich erlaubt (FR-Qualität, CLAUDE.md).
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-dbg-in-tests = true
+allow-print-in-tests = true

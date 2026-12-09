@@ -1,0 +1,12 @@
+[package]
+name = "ruxy-testkit"
+description = "Testhilfen: Korpus und Test-Doppel (Hilfs-Crate, nur als Dev-Abhängigkeit). Meilenstein M2."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

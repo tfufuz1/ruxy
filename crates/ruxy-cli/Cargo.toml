@@ -1,0 +1,20 @@
+[package]
+name = "ruxy-cli"
+description = "Kommandozeile ruxy (Schicht E4), Binary heißt ruxy."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "ruxy"
+path = "src/main.rs"
+
+[dependencies]
+ruxy-core = { workspace = true }
+ruxy-actions = { workspace = true }
+ruxy-store = { workspace = true }
+ruxy-ipc = { workspace = true }
+
+[lints]
+workspace = true

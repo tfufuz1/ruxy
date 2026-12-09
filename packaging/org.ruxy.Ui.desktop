@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=ruxy
+GenericName=Zwischenablagemanager
+Comment=Zwischenablage durchsuchen, bearbeiten und einfügen
+Exec=/usr/bin/ruxy-ui
+Icon=edit-paste
+Terminal=false
+Categories=Utility;
+Keywords=Zwischenablage;Clipboard;Prompt;
+StartupNotify=true
+NoDisplay=false

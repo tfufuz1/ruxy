@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ruxy Daemon
+Comment=Zwischenablagemanager: Erfassung im Hintergrund
+Exec=/usr/bin/ruxyd
+Icon=edit-paste
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-KDE-autostart-after=panel
