@@ -1,0 +1,3 @@
+[alias]
+# Automatisierung: `cargo xtask check` prüft Schichten und verbotene APIs (siehe xtask/src/main.rs).
+xtask = "run --quiet --package xtask --"

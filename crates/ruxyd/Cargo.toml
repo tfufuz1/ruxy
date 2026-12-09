@@ -1,0 +1,19 @@
+[package]
+name = "ruxyd"
+description = "Daemon ruxyd (Schicht E4). Ohne GUI-Toolkit (ADR-001)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "ruxyd"
+path = "src/main.rs"
+
+[dependencies]
+ruxy-core = { workspace = true }
+ruxy-store = { workspace = true }
+ruxy-ipc = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "ruxy-core"
+description = "Grundtypen (Schicht E0): IDs, Inhaltsarten, Fehlercodes, Grenzwerte, Uhr, Abbruch."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+ulid = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "ruxy-text"
+description = "Reine Textalgorithmen (Schicht E1): Wörter, Statistik, Chips, Kreuztausch. Ohne IO."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+unicode-segmentation = { workspace = true }
+
+[lints]
+workspace = true

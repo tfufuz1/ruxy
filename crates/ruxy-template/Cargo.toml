@@ -1,0 +1,12 @@
+[package]
+name = "ruxy-template"
+description = "Vorlagen-Parser und -Renderer (Schicht E1). Meilenstein M3/M4."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

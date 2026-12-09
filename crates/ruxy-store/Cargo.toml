@@ -1,0 +1,17 @@
+[package]
+name = "ruxy-store"
+description = "SQLite-Speicher mit Migrationen, FTS5 und Inline-Repräsentationen (Schicht E2)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ruxy-core = { workspace = true }
+ruxy-text = { workspace = true }
+rusqlite = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

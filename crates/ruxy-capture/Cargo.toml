@@ -1,0 +1,12 @@
+[package]
+name = "ruxy-capture"
+description = "Wayland-Erfassung mit ClipboardBackend-Port (Schicht E2). Meilenstein M2."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

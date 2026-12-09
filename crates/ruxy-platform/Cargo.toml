@@ -1,0 +1,12 @@
+[package]
+name = "ruxy-platform"
+description = "Tray, Benachrichtigungen, Portale, KWin-Brücke (Schicht E2). Meilenstein M5."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

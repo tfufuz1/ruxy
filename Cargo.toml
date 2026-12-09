@@ -1,0 +1,47 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[workspace.dependencies]
+# Gemeinsame Versionen. Jede neue Abhängigkeit braucht einen Eintrag in
+# docs/entwickler/abhaengigkeiten.md (siehe ADR-010, CLAUDE.md).
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+ulid = { version = "3", features = ["serde"] }
+unicode-segmentation = "1"
+sha2 = "0.11"
+rusqlite = { version = "0.43", features = ["bundled", "modern_sqlite"] }
+
+# Interne Crates
+ruxy-core = { path = "crates/ruxy-core" }
+ruxy-text = { path = "crates/ruxy-text" }
+ruxy-tokens = { path = "crates/ruxy-tokens" }
+ruxy-detect = { path = "crates/ruxy-detect" }
+ruxy-actions = { path = "crates/ruxy-actions" }
+ruxy-template = { path = "crates/ruxy-template" }
+ruxy-pipeline = { path = "crates/ruxy-pipeline" }
+ruxy-store = { path = "crates/ruxy-store" }
+ruxy-capture = { path = "crates/ruxy-capture" }
+ruxy-platform = { path = "crates/ruxy-platform" }
+ruxy-ipc = { path = "crates/ruxy-ipc" }
+ruxy-testkit = { path = "crates/ruxy-testkit" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
