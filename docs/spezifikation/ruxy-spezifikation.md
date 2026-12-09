@@ -418,8 +418,8 @@ Die fünf Fitness-Tests stehen in Kap. 12 der Architektur. Automatisch geprüft 
 | Scheibe | Umfang | Abnahme | Stand dieses Commits |
 |---|---|---|---|
 | **M1 Fundament** | Core, Store, IPC, Daemon-Lebenszyklus, CLI `add`/`list`/`get`/`status` | `echo x \| ruxy add` und `ruxy list --json`, Neustart verliert nichts | **teilweise**: Core, Store (Schema, Erfassung, Suche, Lesen), IPC-Typen, `ruxyd --check`. Offen: Socket, Lebenszyklus, `add`/`list`/`get` |
-| **M2 Erfassung** | Capture-Backends, Ingest, Passwort-Gate, Dedup, Pause, Detektion | Abnahme 1, 2 und 6 | offen (Platzhalter `ruxy-capture`, `ruxy-detect`) |
-| **M3 Engine** | `ruxy-actions` mit Kernsatz, Tokenzähler, Chip-System, Statistik | Abnahme 4 und 5 | **begonnen**: Trait, Parameter, Registry, Vorschau, `split.lines`, `replace.swap`, Chips, Kreuztausch, Statistik |
+| **M2 Erfassung** | Capture-Backends, Ingest, Passwort-Gate, Dedup, Pause, Detektion | Abnahme 1, 2 und 6 | **begonnen**: `ruxy-detect` (Inhaltstyp, Sprache, Secret-Scanner). Offen: Platzhalter `ruxy-capture` (Spike S1), Passwort-Gate, Dedup-Anbindung, Pause |
+| **M3 Engine** | `ruxy-actions` mit Kernsatz, Tokenzähler, Chip-System, Statistik | Abnahme 4 und 5 | **begonnen**: Trait, Parameter, Registry, Vorschau, `split.lines`, `replace.swap`, Chips, Kreuztausch, Statistik, Token-Schätzer (`ruxy-tokens`), Minimalvorlagen (`ruxy-template`) |
 | **M4 Oberfläche** | Popup, Hauptfenster, Ersetzen-Dialog mit Chips, Undo-Toast, Hell/Dunkel | Popup ≤ 200 ms, Chips ≤ 30 ms | offen |
 | **M5 Integration** | Tray, Benachrichtigungen, Autostart, `ruxy doctor` vollständig, Shortcuts, Paste Stufe 0, `.deb` | Abnahme 3, Installation per `.deb` | offen |
 | **M6 Härtung** | Soak-Test (100 Kopiervorgänge), Benchmarks, Fehlerpfade, Backup | Abnahme 6 | offen |

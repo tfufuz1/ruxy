@@ -329,6 +329,11 @@ dependencies = [
 [[package]]
 name = "ruxy-detect"
 version = "0.1.0"
+dependencies = [
+ "ruxy-core",
+ "ruxy-testkit",
+ "serde_json",
+]
 
 [[package]]
 name = "ruxy-ipc"
@@ -361,10 +366,17 @@ dependencies = [
 [[package]]
 name = "ruxy-template"
 version = "0.1.0"
+dependencies = [
+ "ruxy-core",
+]
 
 [[package]]
 name = "ruxy-testkit"
 version = "0.1.0"
+dependencies = [
+ "ruxy-core",
+ "ruxy-tokens",
+]
 
 [[package]]
 name = "ruxy-text"

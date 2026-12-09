@@ -9,7 +9,7 @@ Jede Abhängigkeit braucht eine Begründung, eine geprüfte Lizenz (ADR-010) und
 | Crate | Version | Verwendet in | Zweck |
 |---|---|---|---|
 | `serde` | 1 (derive) | ruxy-core, ruxy-ipc | Serialisierung |
-| `serde_json` | 1 | ruxy-ipc, xtask | JSON-RPC, Metadaten |
+| `serde_json` | 1 | ruxy-ipc, ruxy-detect, xtask | JSON-RPC, Metadaten, JSON-Prüfung in der Typerkennung |
 | `thiserror` | 2 | ruxy-core, ruxy-store | Fehlertypen |
 | `ulid` | 3 (serde) | ruxy-core | IDs (ADR-011) |
 | `unicode-segmentation` | 1 | ruxy-text | Wortsegmentierung nach UAX #29 (ADR-012) |
