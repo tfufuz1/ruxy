@@ -409,11 +409,19 @@ Die Vorschau ist im Standard eine Ausführung ohne Speicherwirkung, gekürzt auf
 
 - **Zerlegen:** Jedes Ergebnis trägt `provenance` (Quelle und Offsetbereich). Gemischte Inhalte werden in Ströme getrennt, etwa URLs und Resttext. Schnittmarken sind Offsets (`split.at {offsets}`).
 - **Kombinieren:** `merge.join` (Trennzeichen, Nummerierung), `merge.zip` (zeilenweise abwechselnd), `merge.dedupe` (zeilen- oder absatzbasiert).
-- **Statistik [umgesetzt]:** `ruxy_text::stats` liefert Zeichen, Wörter, Zeilen, Lesezeit und Sprechzeit in einem Durchlauf. Offen sind Token-Schätzung, Satzlänge, Lesbarkeitsindex, unsichtbare Zeichen und gemischte Zeilenenden.
+- **Statistik [umgesetzt]:** `ruxy_text::stats` liefert Zeichen, Wörter, Zeilen, Lesezeit und Sprechzeit in einem Durchlauf. Die Token-Schätzung liefert `ruxy-tokens` (Kap. 6.5). Offen sind Satzlänge, Lesbarkeitsindex, unsichtbare Zeichen und gemischte Zeilenenden.
 
 ### 6.5 Token-Abstraktion (`ruxy-tokens`, M3)
 
 `TokenCounter` ist ein Trait mit Profilen (`gpt`, `claude`, `gemini`, `llama`, `generic`). Exakt nur dort, wo ein offener Tokenizer existiert. Sonst Schätzer mit Profilfaktor. **Jede Anzeige trägt „≈“** (FR-STA-020). Der Tokenizer lädt lazy und gibt sich im Leerlauf wieder frei.
+
+**[umgesetzt, Schätzer]:** `EstimateCounter` schätzt je Profil mit einem Durchlauf. Ein Wortlauf (Buchstaben, Ziffern, `_`) kostet `ceil(Bytes / Bytes-je-Token)`, mindestens 1. Jedes sonstige sichtbare Zeichen und jeder Zeilenumbruch kostet 1. Die Faktoren stehen in `Profile::bytes_per_token_milli` (Richtwerte, nicht gemessen). `TokenCount` trägt `exact`, `display()` setzt „≈“ vor jeden nicht exakten Wert. Ein exaktes Offline-Verfahren gibt es noch nicht, daher ist kein Profil exakt. `Budget` liefert die Ampel (Ok, Warn ab 80 %, Over), `chunk_by_tokens` teilt an Zeilengrenzen ohne Verlust. **[offen]:** Anbindung an `Ctx` und lazy geladene exakte Tokenizer.
+
+### 6.5a Erkennung und Secret-Scan (`ruxy-detect`, M2)
+
+**[umgesetzt]:** `detect` liefert `Kind` und bei Code die Sprache (FR-CAP-009). Die Reihenfolge ist Diff, JSON (geprüft mit `serde_json`), XML, URL-Liste, Pfad, Markdown (Zaun oder Tabelle), Log (inklusive Stacktraces), TOML, YAML, Tabelle, danach Code gegen Markdown nach Zeilenpunkten, sonst Text. `Image` und `Files` kommen nie aus dem Text, sondern aus den MIME-Typen der Erfassung.
+
+`scan` (FR-SEC-001) meldet Byte-Bereiche ohne reguläre Ausdrücke in linearer Zeit: PEM-Private-Keys, JWT, API-Schlüssel mit Präfix, `.env`-Zeilen, Passwortzuweisungen, IBAN (Modulo 97), Kreditkarten (Luhn) und Tokens mit hoher Entropie (`ScanConfig`, Standard 4,0 Bit und 24 Zeichen). Funde sind sortiert und überlappungsfrei, frühere Arten haben Vorrang. `mask` ersetzt Funde durch `[maskiert:<typ>]`. Fehlalarme und Auslassungen bleiben möglich (R-S2). Der Korpus in `ruxy-testkit` sichert beides ab.
 
 ### 6.6 Bekannte Abweichungen zum Plan
 
@@ -594,14 +602,17 @@ Ein Crate darf nur von Crates **gleicher oder niedrigerer Schicht** abhängen. D
 | E0 | `ruxy-core` | IDs, `Kind`, `Doc`, Fehlercodes, `Limits`, `Clock`, `CancelToken` | **umgesetzt** |
 | E1 | `ruxy-text` | Wörter, Statistik, Chips, Kreuztausch. Ohne Ein- und Ausgabe. | **umgesetzt** |
 | E1 | `ruxy-actions` | Trait, Parameter, Registry, Vorschau, `split.lines`, `replace.swap` | **umgesetzt** (Teil) |
-| E1 | `ruxy-tokens`, `ruxy-detect`, `ruxy-template`, `ruxy-pipeline` | Tokens, Erkennung, Vorlagen, Pipelines | Platzhalter (M2, M3, Phase 2) |
+| E1 | `ruxy-tokens` | Token-Schätzer mit Profilen, Budget, Chunking | **umgesetzt** (Schätzer) |
+| E1 | `ruxy-detect` | Inhaltstyp, Sprache, Secret-Scanner | **umgesetzt** |
+| E1 | `ruxy-template` | Minimalvorlagen: Parser, Renderer, Platzhalter-Check | **umgesetzt** (Phase 1) |
+| E1 | `ruxy-pipeline` | Pipelines | Platzhalter (Phase 2) |
 | E2 | `ruxy-store` | Schema, Migrationen, Erfassung von Text, Suche, `quick_check` | **umgesetzt** (Teil) |
 | E2 | `ruxy-capture`, `ruxy-platform` | Wayland, Tray, Portale, KWin | Platzhalter (M2, M5) |
 | E3 | `ruxy-ipc` | Nachrichten, NDJSON, Handshake | **umgesetzt** (Typen) |
 | E4 | `ruxyd` | Daemon. Bisher `--version` und `--check`. | **teilweise** |
 | E4 | `ruxy-cli` (Binary `ruxy`) | `--version`, `actions`, `doctor` | **teilweise** |
 | E4 | `ruxy-ui` | GUI, nur Platzhalter bis Gate S4 | Platzhalter (M4) |
-| Hilfs | `ruxy-testkit` | Korpus, Test-Doppel, nur als Dev-Abhängigkeit | Platzhalter (M2) |
+| Hilfs | `ruxy-testkit` | Korpus, Test-Doppel, nur als Dev-Abhängigkeit | **umgesetzt** (Teil) |
 | Hilfs | `xtask` | Automatisierung, Prüfungen | **umgesetzt** |
 
 ### 13.3 Warum `ruxy-capture` auf `wayland-client` statt `wl-clipboard-rs`
@@ -624,8 +635,12 @@ Traits gibt es nur an den Rändern zur nichtdeterministischen Welt (ADR-013): Wa
 | `ruxy-store` | Schema 0001, Migrationen, Erfassung von Text, Dedup, Suche, Lesen, Prüfung. getestet. |
 | `ruxy-ipc` | Nachrichtentypen, Rahmung, Handshake. getestet. |
 | `ruxy-actions` | Trait, Parameter, Registry, Vorschau, zwei Aktionen. getestet. |
+| `ruxy-tokens` | Schätzer, Profile, Budget, Chunking. getestet. |
+| `ruxy-detect` | Inhaltstyp, Sprache, Secret-Scanner, Korpustests. getestet. |
+| `ruxy-template` | Parser, Renderer, Escape, Platzhalter-Check. getestet. |
+| `ruxy-testkit` | `FakeTokenCounter`, Korpora für Erkennung und Scanner. getestet. |
 | `ruxyd`, `ruxy`, `ruxy-ui` | Start- und Prüfbefehle, Platzhalter |
-| Platzhalter-Crates | `ruxy-capture`, `ruxy-platform`, `ruxy-detect`, `ruxy-tokens`, `ruxy-template`, `ruxy-pipeline`, `ruxy-testkit` |
+| Platzhalter-Crates | `ruxy-capture`, `ruxy-platform`, `ruxy-pipeline` |
 | Spikes S0 bis S7 | offen, siehe `spikes/README.md` |
 
 Die nächsten Schritte stehen in der Spezifikation, Kap. 12.
